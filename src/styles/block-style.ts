@@ -56,6 +56,7 @@ export function blockStyle(a: Attributes, kind: string, stack: Stack = {}) {
     add('--column-width', percentage(a.type ?? a.layout));
     add('--column-width-medium', percentage(a.type_medium));
     add('--column-width-small', percentage(a.type_small));
+    add('--order-small', a.order_small);
   }
   for (const size of ['', '_medium', '_small']) {
     for (const property of ['min_height', 'font_size', ...['padding','margin'].flatMap(prefix => ['top','right','bottom','left'].map(side => prefix + '_' + side))]) {

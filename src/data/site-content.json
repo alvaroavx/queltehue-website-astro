@@ -9,7 +9,6 @@
           "kind": "builder_container",
           "attrs": {
             "type": "flex",
-            "min_height": "calc(100vh - 100px)",
             "flex_align_items": "center",
             "flex_justify_content": "flex-start",
             "flex_wrap": "wrap",
@@ -17,11 +16,11 @@
             "margin_bottom_medium": "0px",
             "margin_bottom_small": "60px",
             "margin_bottom": "70px",
-            "padding_top_small": "70px",
+            "padding_top_small": "32px",
             "padding_right_small": "40px",
             "padding_bottom_small": "0px",
             "padding_left_small": "40px",
-            "padding_top": "0",
+            "padding_top": "60px",
             "padding_right": "0",
             "padding_bottom": "0",
             "padding_left": "0",
@@ -50,7 +49,7 @@
                     "type_medium": "1_1",
                     "type_small": "1_1",
                     "spacing_right": "1.3333333333333333%",
-                    "margin_bottom_small": "44px",
+                    "margin_bottom_small": "0px",
                     "margin_top": "-30px",
                     "margin_bottom": "0px",
                     "padding_bottom_medium": "0px",
@@ -99,7 +98,7 @@
                       "attrs": {
                         "content_alignment": "left",
                         "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "margin_top": "240px",
+                        "margin_top": "0px",
                         "font_size": "14"
                       },
                       "children": [
@@ -111,7 +110,7 @@
                       "attrs": {
                         "link": "/somos-queltehue/",
                         "target": "_self",
-                        "alignment": "center",
+                        "alignment": "left",
                         "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
                         "button_gradient_top_color": "#000000",
                         "button_gradient_bottom_color": "#000000",
@@ -584,12 +583,15 @@
             "border_color": "var(--awb-color1)",
             "background_color": "rgba(0,0,0,0)",
             "gradient_start_position": "0",
-            "gradient_end_position": "70",
+            "gradient_end_position": "100",
             "background_position": "center center",
             "background_repeat": "no-repeat",
             "background_size": "cover",
             "background_slider_slideshow_speed": "5000",
-            "background_image": "/wp-content/uploads/2024/06/Grupo-182@2x.png"
+            "background_image": "/wp-content/uploads/2024/06/Grupo-182@2x.png",
+            "gradient_start_color": "rgba(19,22,22,0.15)",
+            "gradient_end_color": "rgba(19,22,22,0.6)",
+            "angle": "180"
           },
           "children": [
             {
@@ -1076,7 +1078,9 @@
                     "gradient_end_position": "100",
                     "background_position": "left top",
                     "background_repeat": "no-repeat",
-                    "background_slider_slideshow_speed": "5000"
+                    "background_slider_slideshow_speed": "5000",
+                    "margin_bottom": "40px",
+                    "margin_bottom_small": "0px"
                   },
                   "children": [
                     {
@@ -1088,7 +1092,7 @@
                         "fusion_font_variant_title_font": "700",
                         "font_size": "63",
                         "text_color": "#000000",
-                        "margin_bottom": "50",
+                        "margin_bottom": "20px",
                         "gradient_start_position": "0",
                         "gradient_end_position": "100"
                       },
@@ -1099,7 +1103,7 @@
                     {
                       "kind": "text",
                       "attrs": {
-                        "content_alignment": "center",
+                        "content_alignment": "left",
                         "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
                         "font_size": "19",
                         "text_color": "#000000"
@@ -1129,8 +1133,8 @@
                 {
                   "kind": "builder_column",
                   "attrs": {
-                    "type": "1_3",
-                    "layout": "1_3",
+                    "type": "1_4",
+                    "layout": "1_4",
                     "align_self": "auto",
                     "target": "_self",
                     "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
@@ -1139,81 +1143,9 @@
                     "gradient_end_position": "100",
                     "background_position": "left top",
                     "background_repeat": "no-repeat",
-                    "background_slider_slideshow_speed": "5000"
-                  },
-                  "children": [
-                    {
-                      "kind": "imageframe",
-                      "attrs": {
-                        "image_id": "743|full",
-                        "linktarget": "_self",
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "src": "/wp-content/uploads/2024/07/3.png"
-                      }
-                    },
-                    {
-                      "kind": "title",
-                      "attrs": {
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "size": "1",
-                        "fusion_font_family_title_font": "Libre Franklin",
-                        "fusion_font_variant_title_font": "700",
-                        "font_size": "19",
-                        "text_color": "#000000",
-                        "gradient_start_position": "0",
-                        "gradient_end_position": "100"
-                      },
-                      "children": [
-                        "<p style=\"text-align: center;\">Verónica Brito</p>"
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "attrs": {
-                        "columns": "1",
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "font_size": "15"
-                      },
-                      "children": [
-                        "<p style=\"text-align: center;\">Fundadora, directora y coordinadora general</p>"
-                      ]
-                    },
-                    {
-                      "kind": "modal_text_link",
-                      "attrs": {
-                        "name": "cv_veronica"
-                      },
-                      "children": [
-                        "<div style=\"text-align: center;\">\r\nHablemos\r\n</div>"
-                      ]
-                    },
-                    {
-                      "kind": "modal",
-                      "attrs": {
-                        "name": "cv_veronica",
-                        "title": "Verónica Brito",
-                        "size": "large"
-                      },
-                      "children": [
-                        "<div style=\"display: flex; align-items: flex-start;\">\r\n\r\n<span style=\"margin-right: 20px;\"><img class=\"img-responsive wp-image-743\" style=\"max-width: 200px; height: auto;\" title=\"3\" src=\"/wp-content/uploads/2024/07/3.png\" srcset=\"/wp-content/uploads/2024/07/3-200x200.png 200w, /wp-content/uploads/2024/07/3-400x400.png 400w, /wp-content/uploads/2024/07/3-600x600.png 600w, /wp-content/uploads/2024/07/3-800x800.png 800w, /wp-content/uploads/2024/07/3.png 1080w\" alt=\"\" width=\"1080\" height=\"1080\">\r\n</span>\r\n<div>\r\n<p style=\"margin: 0 0 10px 0;\">Licenciada en letras UC, con magíster en educación, mención Orientación, Relaciones Humanas y Familia. Cuenta con un posgrado internacional en política cultural de base comunitaria, un minor en dramaturgia y diversos diplomados en gestión cultural. Así como estudios no formales de danza, teatro y circo.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Con experiencia tanto en formulación, coordinación, ejecución y rendición de proyectos, como en su evaluación, como parte de comités evaluadores de Fondos de Fomento del Libro y de Artes Escénicas de MINCAP.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Cuenta con más de 25 años de formación teatral (desde la infancia), la última década llevó su carrera hacia el circo, destacando por su agilidad en el aparato aéreo trapecio fijo. Ha recorrido varias comunas de la región y del país con la obra de danza, poesía y trapecio “Resiliencia”.</p>\r\n\r\n</div>\r\n</div>"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "builder_column",
-                  "attrs": {
-                    "type": "1_3",
-                    "layout": "1_3",
-                    "align_self": "auto",
-                    "target": "_self",
-                    "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                    "margin_bottom": "20px",
-                    "gradient_start_position": "0",
-                    "gradient_end_position": "100",
-                    "background_position": "left top",
-                    "background_repeat": "no-repeat",
-                    "background_slider_slideshow_speed": "5000"
+                    "background_slider_slideshow_speed": "5000",
+                    "type_medium": "1_2",
+                    "type_small": "1_2"
                   },
                   "children": [
                     {
@@ -1248,7 +1180,7 @@
                         "font_size": "15"
                       },
                       "children": [
-                        "<p style=\"text-align: center;\">Tesorero y responsable legal de la organización</p>"
+                        "<p style=\"text-align: center;\">Presidente</p>"
                       ]
                     },
                     {
@@ -1268,7 +1200,7 @@
                         "size": "large"
                       },
                       "children": [
-                        "<div style=\"display: flex; align-items: flex-start;\">\r\n\r\n<span style=\"margin-right: 20px;\"><img class=\"img-responsive wp-image-742\" title=\"4\" src=\"/wp-content/uploads/2024/07/4.png\" srcset=\"/wp-content/uploads/2024/07/4-200x200.png 200w, /wp-content/uploads/2024/07/4-400x400.png 400w, /wp-content/uploads/2024/07/4-600x600.png 600w, /wp-content/uploads/2024/07/4-800x800.png 800w, /wp-content/uploads/2024/07/4.png 1080w\" alt=\"\" width=\"1080\" height=\"1080\">\r\n</span>\r\n<div>\r\n\r\n<span style=\"font-weight: 400;\">Profesional Abogado, Diplomado en Gestión Cultural Comunitaria y Profesor en CFT. Estatal de O’Higgins. </span>\r\n<ul>\r\n \t<li><span style=\"font-weight: 400;\">Responsable financiero de proyectos en 2024. </span></li>\r\n \t<li><span style=\"font-weight: 400;\">Comunicador y conductor en programas de radio local y actividades culturales. </span></li>\r\n \t<li><span style=\"font-weight: 400;\">Secretario Directivo en la Asoc. Cultural Regional y Tesorero en Fundación Queltehue.</span></li>\r\n</ul>\r\n</div>\r\n</div>"
+                        "<div style=\"display: flex; align-items: flex-start;\">\r\n\r\n<span style=\"margin-right: 20px;\"><img class=\"img-responsive wp-image-742\" title=\"4\" src=\"/wp-content/uploads/2024/07/4.png\" srcset=\"/wp-content/uploads/2024/07/4-200x200.png 200w, /wp-content/uploads/2024/07/4-400x400.png 400w, /wp-content/uploads/2024/07/4-600x600.png 600w, /wp-content/uploads/2024/07/4-800x800.png 800w, /wp-content/uploads/2024/07/4.png 1080w\" alt=\"\" width=\"1080\" height=\"1080\">\r\n</span>\r\n<div>\r\n\r\n<span style=\"font-weight: 400;\">Profesional Abogado, Diplomado en Gestión Cultural Comunitaria y Profesor en CFT. Estatal de O’Higgins. </span>\r\n<ul>\r\n \t<li><span style=\"font-weight: 400;\">Responsable financiero de proyectos en 2024. </span></li>\r\n \t<li><span style=\"font-weight: 400;\">Comunicador y conductor en programas de radio local y actividades culturales. </span></li>\r\n \t<li><span style=\"font-weight: 400;\">Secretario Directivo en la Asoc. Cultural Regional y Presidente de Fundación Queltehue.</span></li>\r\n</ul>\r\n</div>\r\n</div>"
                       ]
                     }
                   ]
@@ -1276,81 +1208,8 @@
                 {
                   "kind": "builder_column",
                   "attrs": {
-                    "type": "1_3",
-                    "layout": "1_3",
-                    "align_self": "auto",
-                    "target": "_self",
-                    "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                    "margin_bottom": "20px",
-                    "gradient_start_position": "0",
-                    "gradient_end_position": "100",
-                    "background_position": "left top",
-                    "background_repeat": "no-repeat",
-                    "background_slider_slideshow_speed": "5000"
-                  },
-                  "children": [
-                    {
-                      "kind": "imageframe",
-                      "attrs": {
-                        "image_id": "741|full",
-                        "linktarget": "_self",
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "src": "/wp-content/uploads/2024/07/5.png"
-                      }
-                    },
-                    {
-                      "kind": "title",
-                      "attrs": {
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "size": "1",
-                        "fusion_font_family_title_font": "Libre Franklin",
-                        "fusion_font_variant_title_font": "700",
-                        "font_size": "19",
-                        "text_color": "#000000",
-                        "gradient_start_position": "0",
-                        "gradient_end_position": "100"
-                      },
-                      "children": [
-                        "<p style=\"text-align: center;\">Alexandra Grandon Bustamante</p>"
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "attrs": {
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "font_size": "15"
-                      },
-                      "children": [
-                        "<p style=\"text-align: center;\">Secretaria, facilitadora y artista</p>"
-                      ]
-                    },
-                    {
-                      "kind": "modal_text_link",
-                      "attrs": {
-                        "name": "cv_alex"
-                      },
-                      "children": [
-                        "<div style=\"text-align: center;\">\r\nHablemos\r\n</div>"
-                      ]
-                    },
-                    {
-                      "kind": "modal",
-                      "attrs": {
-                        "name": "cv_alex",
-                        "title": "Alexandra Grandón",
-                        "size": "large"
-                      },
-                      "children": [
-                        "<div style=\"display: flex; align-items: flex-start;\">\r\n\r\n<span style=\"margin-right: 20px;\"><img class=\"img-responsive wp-image-741\" title=\"5\" src=\"/wp-content/uploads/2024/07/5.png\" srcset=\"/wp-content/uploads/2024/07/5-200x200.png 200w, /wp-content/uploads/2024/07/5-400x400.png 400w, /wp-content/uploads/2024/07/5-600x600.png 600w, /wp-content/uploads/2024/07/5-800x800.png 800w, /wp-content/uploads/2024/07/5.png 1080w\" alt=\"\" width=\"1080\" height=\"1080\">\r\n</span>\r\n<div>\r\n<p style=\"margin: 0 0 10px 0;\">Profesional Licenciada en Ciencias Silvoagropecuarias. Universidad de Chile.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Educadora ambiental. Curso de permacultura ONG Raíces del Viento. Primera generación Escuela Agroecológica de Maipú.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Artista circense. Egresada 2023 Escuela de Formación de Circo Quetralmahue. Hulahooper profesional con 7 años de experiencia facilitando talleres y clínicas de hulahoop y artes fluidas a lo largo de Chile.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Tallerista de malabares y medio ambiente en PCC Queltehue.</p>\r\n\r\n</div>\r\n</div>"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "builder_column",
-                  "attrs": {
-                    "type": "1_3",
-                    "layout": "1_3",
+                    "type": "1_4",
+                    "layout": "1_4",
                     "align_self": "auto",
                     "target": "_self",
                     "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
@@ -1358,80 +1217,10 @@
                     "gradient_end_position": "100",
                     "background_position": "left top",
                     "background_repeat": "no-repeat",
-                    "background_slider_slideshow_speed": "5000"
-                  },
-                  "children": [
-                    {
-                      "kind": "imageframe",
-                      "attrs": {
-                        "image_id": "740|full",
-                        "linktarget": "_self",
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "src": "/wp-content/uploads/2024/07/6.png"
-                      }
-                    },
-                    {
-                      "kind": "title",
-                      "attrs": {
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "size": "1",
-                        "fusion_font_family_title_font": "Libre Franklin",
-                        "fusion_font_variant_title_font": "700",
-                        "font_size": "19",
-                        "text_color": "#000000",
-                        "gradient_start_position": "0",
-                        "gradient_end_position": "100"
-                      },
-                      "children": [
-                        "<p style=\"text-align: center;\">Lucía Leiva</p>"
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "attrs": {
-                        "columns": "1",
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "font_size": "15"
-                      },
-                      "children": [
-                        "<p style=\"text-align: center;\">Ayudante en Organización Queltehue</p>"
-                      ]
-                    },
-                    {
-                      "kind": "modal_text_link",
-                      "attrs": {
-                        "name": "cv_lucia"
-                      },
-                      "children": [
-                        "<div style=\"text-align: center;\">\r\nHablemos\r\n</div>"
-                      ]
-                    },
-                    {
-                      "kind": "modal",
-                      "attrs": {
-                        "name": "cv_lucia",
-                        "title": "Lucía Leiva",
-                        "size": "large"
-                      },
-                      "children": [
-                        "<div style=\"display: flex; align-items: flex-start;\">\r\n\r\n<span style=\"margin-right: 20px;\"><img class=\"img-responsive wp-image-740\" title=\"6\" src=\"/wp-content/uploads/2024/07/6.png\" srcset=\"/wp-content/uploads/2024/07/6-200x200.png 200w, /wp-content/uploads/2024/07/6-400x400.png 400w, /wp-content/uploads/2024/07/6-600x600.png 600w, /wp-content/uploads/2024/07/6-800x800.png 800w, /wp-content/uploads/2024/07/6.png 1080w\" alt=\"\" width=\"1080\" height=\"1080\">\r\n</span>\r\n<div>\r\n<p style=\"margin: 0 0 10px 0;\">Campeona nacional de campeonato cueca ̣̣̣̣̣̣̣̣̣para personas en situación de discapacidad.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Participa con la organización desde el año 2020, apoyando cada una de las actividades realizadas a público desde ese entonces hasta ahora.</p>\r\n\r\n</div>\r\n</div>"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "builder_column",
-                  "attrs": {
-                    "type": "1_3",
-                    "layout": "1_3",
-                    "align_self": "auto",
-                    "target": "_self",
-                    "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                    "gradient_start_position": "0",
-                    "gradient_end_position": "100",
-                    "background_position": "left top",
-                    "background_repeat": "no-repeat",
-                    "background_slider_slideshow_speed": "5000"
+                    "background_slider_slideshow_speed": "5000",
+                    "type_medium": "1_2",
+                    "margin_bottom": "40px",
+                    "type_small": "1_2"
                   },
                   "children": [
                     {
@@ -1467,7 +1256,7 @@
                         "font_size": "15"
                       },
                       "children": [
-                        "<p style=\"text-align: center;\">Co-fundador, facilitador y artista</p>"
+                        "<p style=\"text-align: center;\">Secretario</p>"
                       ]
                     },
                     {
@@ -1495,25 +1284,28 @@
                 {
                   "kind": "builder_column",
                   "attrs": {
-                    "type": "1_3",
-                    "layout": "1_3",
+                    "type": "1_4",
+                    "layout": "1_4",
                     "align_self": "auto",
                     "target": "_self",
                     "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                    "margin_bottom": "40px",
                     "gradient_start_position": "0",
                     "gradient_end_position": "100",
                     "background_position": "left top",
                     "background_repeat": "no-repeat",
-                    "background_slider_slideshow_speed": "5000"
+                    "background_slider_slideshow_speed": "5000",
+                    "type_medium": "1_2",
+                    "type_small": "1_2"
                   },
                   "children": [
                     {
                       "kind": "imageframe",
                       "attrs": {
-                        "image_id": "744|full",
+                        "image_id": "743|full",
                         "linktarget": "_self",
                         "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                        "src": "/wp-content/uploads/2024/07/2.png"
+                        "src": "/wp-content/uploads/2024/07/3.png"
                       }
                     },
                     {
@@ -1529,7 +1321,7 @@
                         "gradient_end_position": "100"
                       },
                       "children": [
-                        "<p style=\"text-align: center;\">Franco Ruddoff Padilla</p>"
+                        "<p style=\"text-align: center;\">Verónica Brito</p>"
                       ]
                     },
                     {
@@ -1540,13 +1332,13 @@
                         "font_size": "15"
                       },
                       "children": [
-                        "<p style=\"text-align: center;\">Facilitador y artista</p>"
+                        "<p style=\"text-align: center;\">Tesorera</p>"
                       ]
                     },
                     {
                       "kind": "modal_text_link",
                       "attrs": {
-                        "name": "cv_franco"
+                        "name": "cv_veronica"
                       },
                       "children": [
                         "<div style=\"text-align: center;\">\r\nHablemos\r\n</div>"
@@ -1555,12 +1347,88 @@
                     {
                       "kind": "modal",
                       "attrs": {
-                        "name": "cv_franco",
-                        "title": "Franco Ruddoff",
+                        "name": "cv_veronica",
+                        "title": "Verónica Brito",
                         "size": "large"
                       },
                       "children": [
-                        "<div style=\"display: flex; align-items: flex-start;\">\r\n\r\n<span style=\"margin-right: 20px;\"><img class=\"img-responsive wp-image-744\" title=\"2\" src=\"/wp-content/uploads/2024/07/2.png\" srcset=\"/wp-content/uploads/2024/07/2-200x200.png 200w, /wp-content/uploads/2024/07/2-400x400.png 400w, /wp-content/uploads/2024/07/2-600x600.png 600w, /wp-content/uploads/2024/07/2-800x800.png 800w, /wp-content/uploads/2024/07/2.png 1080w\" alt=\"\" width=\"1080\" height=\"1080\">\r\n</span>\r\n<div>\r\n<p style=\"margin: 0 0 10px 0;\">Profesor de Música titulado de la Universidad Inacap y Artista circense profesional, egresado de Efocirq Circo Social Quetralmahue, con 11 años de experiencia en el desarrollo de la técnica de malabares.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Facilitador de talleres en convenciones y encuentros dentro y fuera de Chile, sumado a la experiencia de la escena, presentando un número de circo tradicional de técnica de malabares y disociación.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Actualmente facilitador del taller de acrobacia y malabares en el PCC Queltehue.</p>\r\n\r\n</div>\r\n</div>"
+                        "<div style=\"display: flex; align-items: flex-start;\">\r\n\r\n<span style=\"margin-right: 20px;\"><img class=\"img-responsive wp-image-743\" style=\"max-width: 200px; height: auto;\" title=\"3\" src=\"/wp-content/uploads/2024/07/3.png\" srcset=\"/wp-content/uploads/2024/07/3-200x200.png 200w, /wp-content/uploads/2024/07/3-400x400.png 400w, /wp-content/uploads/2024/07/3-600x600.png 600w, /wp-content/uploads/2024/07/3-800x800.png 800w, /wp-content/uploads/2024/07/3.png 1080w\" alt=\"\" width=\"1080\" height=\"1080\">\r\n</span>\r\n<div>\r\n<p style=\"margin: 0 0 10px 0;\">Licenciada en letras UC, con magíster en educación, mención Orientación, Relaciones Humanas y Familia. Cuenta con un posgrado internacional en política cultural de base comunitaria, un minor en dramaturgia y diversos diplomados en gestión cultural. Así como estudios no formales de danza, teatro y circo.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Con experiencia tanto en formulación, coordinación, ejecución y rendición de proyectos, como en su evaluación, como parte de comités evaluadores de Fondos de Fomento del Libro y de Artes Escénicas de MINCAP.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Cuenta con más de 25 años de formación teatral (desde la infancia), la última década llevó su carrera hacia el circo, destacando por su agilidad en el aparato aéreo trapecio fijo. Ha recorrido varias comunas de la región y del país con la obra de danza, poesía y trapecio “Resiliencia”.</p>\r\n\r\n</div>\r\n</div>"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "builder_column",
+                  "attrs": {
+                    "type": "1_4",
+                    "layout": "1_4",
+                    "align_self": "auto",
+                    "target": "_self",
+                    "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                    "gradient_start_position": "0",
+                    "gradient_end_position": "100",
+                    "background_position": "left top",
+                    "background_repeat": "no-repeat",
+                    "background_slider_slideshow_speed": "5000",
+                    "type_medium": "1_2",
+                    "margin_bottom": "40px",
+                    "type_small": "1_2"
+                  },
+                  "children": [
+                    {
+                      "kind": "imageframe",
+                      "attrs": {
+                        "image_id": "740|full",
+                        "linktarget": "_self",
+                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                        "src": "/wp-content/uploads/2024/07/6.png"
+                      }
+                    },
+                    {
+                      "kind": "title",
+                      "attrs": {
+                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                        "size": "1",
+                        "fusion_font_family_title_font": "Libre Franklin",
+                        "fusion_font_variant_title_font": "700",
+                        "font_size": "19",
+                        "text_color": "#000000",
+                        "gradient_start_position": "0",
+                        "gradient_end_position": "100"
+                      },
+                      "children": [
+                        "<p style=\"text-align: center;\">Lucía Leiva</p>"
+                      ]
+                    },
+                    {
+                      "kind": "text",
+                      "attrs": {
+                        "columns": "1",
+                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                        "font_size": "15"
+                      },
+                      "children": [
+                        "<p style=\"text-align: center;\">Apoyo operacional</p>"
+                      ]
+                    },
+                    {
+                      "kind": "modal_text_link",
+                      "attrs": {
+                        "name": "cv_lucia"
+                      },
+                      "children": [
+                        "<div style=\"text-align: center;\">\r\nHablemos\r\n</div>"
+                      ]
+                    },
+                    {
+                      "kind": "modal",
+                      "attrs": {
+                        "name": "cv_lucia",
+                        "title": "Lucía Leiva",
+                        "size": "large"
+                      },
+                      "children": [
+                        "<div style=\"display: flex; align-items: flex-start;\">\r\n\r\n<span style=\"margin-right: 20px;\"><img class=\"img-responsive wp-image-740\" title=\"6\" src=\"/wp-content/uploads/2024/07/6.png\" srcset=\"/wp-content/uploads/2024/07/6-200x200.png 200w, /wp-content/uploads/2024/07/6-400x400.png 400w, /wp-content/uploads/2024/07/6-600x600.png 600w, /wp-content/uploads/2024/07/6-800x800.png 800w, /wp-content/uploads/2024/07/6.png 1080w\" alt=\"\" width=\"1080\" height=\"1080\">\r\n</span>\r\n<div>\r\n<p style=\"margin: 0 0 10px 0;\">Campeona nacional de campeonato cueca ̣̣̣̣̣̣̣̣̣para personas en situación de discapacidad.</p>\r\n<p style=\"margin: 0 0 10px 0;\">Participa con la organización desde el año 2020, apoyando cada una de las actividades realizadas a público desde ese entonces hasta ahora.</p>\r\n\r\n</div>\r\n</div>"
                       ]
                     }
                   ]
@@ -2872,7 +2740,7 @@
           "kind": "builder_container",
           "attrs": {
             "type": "flex",
-            "flex_align_items": "flex-start",
+            "flex_align_items": "center",
             "flex_justify_content": "flex-start",
             "flex_wrap": "wrap",
             "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
@@ -2954,9 +2822,9 @@
                     "align_self": "auto",
                     "target": "_self",
                     "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                    "padding_top": "100px",
+                    "padding_top": "60px",
                     "padding_right": "60px",
-                    "padding_bottom": "30px",
+                    "padding_bottom": "60px",
                     "padding_left": "60px",
                     "gradient_start_position": "0",
                     "gradient_end_position": "100",
@@ -3018,7 +2886,7 @@
                     "background_position": "left top",
                     "background_repeat": "no-repeat",
                     "background_slider_slideshow_speed": "5000",
-                    "margin_top": "180px"
+                    "margin_top": "0px"
                   },
                   "children": [
                     {
@@ -3060,7 +2928,8 @@
                     "background_position": "left top",
                     "background_repeat": "no-repeat",
                     "background_slider_slideshow_speed": "5000",
-                    "margin_top": "80px"
+                    "margin_top": "0px",
+                    "order_small": "5"
                   },
                   "children": [
                     {
@@ -3097,9 +2966,9 @@
                     "align_self": "auto",
                     "target": "_self",
                     "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                    "padding_top": "80px",
+                    "padding_top": "60px",
                     "padding_right": "60px",
-                    "padding_bottom": "30px",
+                    "padding_bottom": "60px",
                     "padding_left": "60px",
                     "gradient_start_position": "0",
                     "gradient_end_position": "100",
@@ -3107,7 +2976,8 @@
                     "background_repeat": "no-repeat",
                     "background_size": "contain",
                     "background_slider_slideshow_speed": "5000",
-                    "background_image": "/wp-content/uploads/2024/07/Grupo-187@2x.png"
+                    "background_image": "/wp-content/uploads/2024/07/Grupo-187@2x.png",
+                    "order_small": "4"
                   },
                   "children": [
                     {
@@ -3160,9 +3030,9 @@
                     "align_self": "auto",
                     "target": "_self",
                     "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                    "padding_top": "50px",
+                    "padding_top": "60px",
                     "padding_right": "60px",
-                    "padding_bottom": "100px",
+                    "padding_bottom": "60px",
                     "padding_left": "60px",
                     "gradient_start_position": "0",
                     "gradient_end_position": "100",
@@ -3170,7 +3040,8 @@
                     "background_repeat": "no-repeat",
                     "background_size": "contain",
                     "background_slider_slideshow_speed": "5000",
-                    "background_image": "/wp-content/uploads/2024/07/Grupo-187@2x.png"
+                    "background_image": "/wp-content/uploads/2024/07/Grupo-187@2x.png",
+                    "order_small": "6"
                   },
                   "children": [
                     {
@@ -3228,7 +3099,8 @@
                     "background_position": "left top",
                     "background_repeat": "no-repeat",
                     "background_slider_slideshow_speed": "5000",
-                    "margin_top": "150px"
+                    "margin_top": "0px",
+                    "order_small": "7"
                   },
                   "children": [
                     {
@@ -3248,7 +3120,8 @@
                     {
                       "kind": "text",
                       "attrs": {
-                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility"
+                        "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                        "font_size": "19"
                       },
                       "children": [
                         "Dos personajes nos muestran diferentes ejercicios de acrobacia en duo, utilizando y mezclando disciplinas como el mano a mano y los malabares buscando complementarse el uno con el otro para lograr un truco cada vez más peligroso."
@@ -3268,7 +3141,8 @@
                     "gradient_end_position": "100",
                     "background_position": "left top",
                     "background_repeat": "no-repeat",
-                    "background_slider_slideshow_speed": "5000"
+                    "background_slider_slideshow_speed": "5000",
+                    "order_small": "9"
                   },
                   "children": [
                     {
@@ -3305,9 +3179,9 @@
                     "align_self": "auto",
                     "target": "_self",
                     "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
-                    "padding_top": "100px",
+                    "padding_top": "60px",
                     "padding_right": "60px",
-                    "padding_bottom": "50px",
+                    "padding_bottom": "60px",
                     "padding_left": "60px",
                     "gradient_start_position": "0",
                     "gradient_end_position": "100",
@@ -3315,7 +3189,8 @@
                     "background_repeat": "no-repeat",
                     "background_size": "contain",
                     "background_slider_slideshow_speed": "5000",
-                    "background_image": "/wp-content/uploads/2024/07/Grupo-187@2x.png"
+                    "background_image": "/wp-content/uploads/2024/07/Grupo-187@2x.png",
+                    "order_small": "8"
                   },
                   "children": [
                     {

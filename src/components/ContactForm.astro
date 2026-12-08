@@ -15,8 +15,8 @@ const controls = fields(sections['14']);
     return field.kind === 'form_submit'
       ? <button class="action" type="submit" disabled>{field.children?.join('') ?? 'ENVIAR'}</button>
       : <label>{label}
-          {field.kind === 'form_textarea' ? <textarea name={a.name} placeholder={a.placeholder} required={a.required === 'yes'} rows="5"></textarea>
-            : <input name={a.name} type={field.kind === 'form_email' ? 'email' : 'text'} placeholder={a.placeholder} required={a.required === 'yes'} />}
+          {field.kind === 'form_textarea' ? <textarea name={a.name} placeholder={a.placeholder !== label ? a.placeholder : undefined} required={a.required === 'yes'} rows="5"></textarea>
+            : <input name={a.name} type={field.kind === 'form_email' ? 'email' : 'text'} autocomplete={({ first_name: 'name', email: 'email' } as Record<string, string>)[a.name]} placeholder={a.placeholder !== label ? a.placeholder : undefined} required={a.required === 'yes'} />}
         </label>;
   })}
   <p class="contact-message" role="status" hidden>Envía el mensaje desde tu aplicación de correo.</p>

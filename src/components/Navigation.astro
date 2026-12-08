@@ -7,8 +7,8 @@ const items = nav.map(({ href, title }) => ({
 }));
 ---
 <nav class="site-nav" aria-label="Menú principal">
-  <button type="button" aria-expanded="false" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button>
-  <ul>
+  <button type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button>
+  <ul id="menu-principal">
     {items.map(({href,title}) => <li><a href={href} aria-current={href === current ? 'page' : undefined}>{title}</a></li>)}
   </ul>
 </nav>
@@ -22,6 +22,8 @@ const items = nav.map(({ href, title }) => ({
     };
     button?.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') === 'false'));
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggle(false)));
+    document.addEventListener('click', event => { if (!nav.contains(event.target as Node)) toggle(false); });
+    nav.addEventListener('focusout', event => { if (!nav.contains((event as FocusEvent).relatedTarget as Node)) toggle(false); });
     nav.addEventListener('keydown', (event) => {
       if ((event as KeyboardEvent).key === 'Escape') { toggle(false); button?.focus(); }
     });

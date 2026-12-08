@@ -96,7 +96,12 @@ Reglas que conviene conocer antes de tocar estilos:
 - Las alturas en `vh` se limitan a `40rem` y se anulan en tablet para no dejar franjas vacías.
 - Las columnas avisan a sus hijos si se apilan en tablet (`stack-medium`); así los márgenes verticales grandes que alineaban texto con imágenes se reducen a un ritmo normal.
 - El contenido visible en escritorio no se oculta en pantallas pequeñas, aunque el origen lo hiciera.
-- Algunas reglas de `site.css` dependen de valores del contenido: la línea de tiempo de Historia se reconoce por fondos en `/uploads/2024/09/`, y las secciones que suben sobre la cabecera por un `--margin-top` negativo. Si cambia el contenido, revisa esas reglas.
+- Las columnas aceptan `order_small` para reordenarse en móvil (en Funciones, cada foto va antes de su texto).
+- Algunas reglas de `site.css` dependen de valores del contenido. Si cambia el contenido, revísalas:
+  - la línea de tiempo de Historia se reconoce por fondos en `/uploads/2024/09/`;
+  - las secciones que suben sobre la cabecera se reconocen por un `--margin-top` negativo;
+  - el texto oscuro del contacto de Historia depende de su fondo `#3ca9ff`;
+  - la sección de contacto se reconoce por `id="contacto"`.
 
 ## Editar contenido
 

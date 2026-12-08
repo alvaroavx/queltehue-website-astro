@@ -36,7 +36,8 @@ a { color: inherit; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid #198fd9; outline-offset: 3px; }
+/* Double ring: visible on light, dark and coloured bands alike. */
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px #131616; }
 h1, h2, h3, h4, h5, h6 { line-height: 1.2; margin: 0 0 .35em; text-wrap: balance; }
 p { text-wrap: pretty; }
 h1 { font-size: clamp(2.15rem, 5vw, 4.5rem); font-weight: 800; }
@@ -49,6 +50,7 @@ p:last-child { margin-bottom: 0; }
   --min-height: initial; --min-height-medium: initial; --min-height-small: initial;
   --font-size: initial; --font-size-medium: initial; --font-size-small: initial;
   --column-width: initial; --column-width-medium: initial; --column-width-small: initial;
+  --order-small: initial;
   --margin-top: initial; --margin-top-medium: initial; --margin-top-small: initial;
   --margin-right: initial; --margin-right-medium: initial; --margin-right-small: initial;
   --margin-bottom: initial; --margin-bottom-medium: initial; --margin-bottom-small: initial;
@@ -234,4 +236,72 @@ main .block-text[style*="text-align:right"] { margin-left: auto; }
   .site-header--home > section.block:first-of-type { padding-bottom: clamp(2.5rem, 10vw, 3.5rem); }
   .site-footer .block-builder_column { text-align: center; }
   .site-footer .block-imageframe { margin-inline: auto; }
+}
+
+/* Visual review (art direction + UX), December 2026 */
+
+/* The contact section closes every page: it must not slide under the footer. */
+#contacto { margin-bottom: 0; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+#contacto .block-builder_column:has(> .block-section_separator) { margin-bottom: clamp(1rem, 2.5vw, 2rem); }
+/* Colour bands with content leave room before the next brush edge. */
+main > section.block:has(> .block-builder_row > .block-builder_column > .block-section_separator):has(> .block-builder_row > .block-builder_column + .block-builder_column) { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+/* Service cards: same padding at every size, readable leading, equal heights. */
+.block.block-content_boxes { padding: 1.1rem 1.25rem 1.25rem; }
+.block-content_boxes :is(p, li) { line-height: 1.5 !important; }
+.block-content_boxes h3 { margin-bottom: .6rem; }
+.block-builder_column:has(> .block-content_boxes) { display: flex; flex-direction: column; align-self: stretch !important; }
+.block-builder_column > .block-content_boxes { flex: 1; }
+
+/* Instagram call to action without the stacked empty space. */
+.block-builder_column:has(> .instagram-feed) { margin-top: 0; }
+.instagram-feed { padding-block: 0; }
+
+main .block-social_links { justify-content: flex-start; }
+
+/* Accordion and profiles */
+.block-text + .block-accordion { margin-top: 1.5rem; }
+.accordion-item summary { font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.modal-link { min-height: 44px; padding-inline: .5rem; }
+.profile-dialog { text-align: start; max-height: calc(100dvh - 2rem); }
+.profile-dialog > h2 { padding-right: 3rem; }
+.profile-dialog > div { flex-wrap: wrap; gap: 1rem 1.25rem; }
+.profile-dialog > div > :first-child { margin-right: 0 !important; }
+.profile-dialog > div > :last-child { flex: 1 1 16rem; min-width: 0; }
+.profile-dialog form button { min-width: 44px; min-height: 44px; }
+
+/* Historia: white on #3ca9ff is 2.5:1; dark ink reaches 8:1. Depends on the section colour. */
+#contacto[style*="3ca9ff" i] :is(h1, h2, h3, p, .block-text) { color: #131616 !important; }
+/* Timeline years in yellow/light blue over light grey need an outline to be legible. */
+main > section[style*="/uploads/2024/09/"] .block-title :is(h1, h2, h3) { -webkit-text-stroke: 2px #212934; paint-order: stroke fill; }
+
+@media (min-width: 1025px) {
+  /* Menu over coloured interior headers (white on yellow is 1.6:1). */
+  .site-header:not(.site-header--home) .site-nav ul { background: rgb(19 22 22 / .55); padding: .2rem 1.1rem; border-radius: 999px; }
+}
+@media (min-width: 641px) {
+  /* Timeline: mirrored around the central axis, leaving the dot free. */
+  main > section[style*="/uploads/2024/09/"] .block-builder_column:first-child { padding-right: clamp(2.5rem, 5vw, 4.5rem); text-align: right; }
+  main > section[style*="/uploads/2024/09/"] .block-builder_column:last-child { padding-left: clamp(2.5rem, 5vw, 4.5rem); text-align: left; }
+  main > section[style*="/uploads/2024/09/"] .block-builder_column :is(.block-title, .block-text, .block-text p) { text-align: inherit !important; }
+  main > section[style*="/uploads/2024/09/"] .block-builder_column:first-child > :is(.block-imageframe, .block-text) { margin-left: auto; margin-right: 0; }
+  main > section[style*="/uploads/2024/09/"] .block-builder_column:last-child > :is(.block-imageframe, .block-text) { margin-left: 0; }
+  main > section[style*="/uploads/2024/09/"] .block-builder_column > :is(.block-imageframe, .block-title) { margin-top: 0; }
+}
+@media (max-width: 1279px) {
+  /* The interior header art ends in a transparent band; the brush edge covers it. */
+  .site-header:not(.site-header--home) > section:nth-of-type(2) { margin-top: -1.5rem; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Narrower columns make each year taller than its capsule: let the capsule follow. */
+  main > section[style*="/uploads/2024/09/"] { background-size: 100% 100% !important; }
+}
+@media (max-width: 1024px) {
+  .block-builder_column:has(> .block-content_boxes) { flex-basis: 100%; max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .block-builder_column { order: var(--order-small, 0); }
+  main .block.block-imageframe { margin-inline: auto; }
+  main > section[style*="/uploads/2024/09/"] .block-imageframe { width: 100%; max-width: none !important; }
+  .block-builder_column:has(> .block-text[style*="text-align:center"]) > .block-title { text-align: left; }
 }
