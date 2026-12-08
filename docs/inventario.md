@@ -41,3 +41,14 @@ El menú publicado contiene INICIO, QUELTEHUE, SERVICIOS, FUNCIONES, HISTORIA y 
 ## Verificación reproducible
 
 `npm run build` genera 11 salidas. `npm test` recorre las páginas y sus enlaces internos en los dos tamaños, comprueba imágenes, anclas y desbordamiento horizontal, y prueba menú, acordeón, diálogo, carrusel, validación de contacto, búsqueda y alias. Las instrucciones están en el [README](../README.md).
+
+## Adaptación por tamaño
+
+Después de la migración se ajustó el comportamiento en tablet (641–1.024 px) y móvil (≤ 640 px), con diferencias deliberadas respecto del original:
+
+- Márgenes, rellenos y fuentes de escritorio se escalan con el ancho de pantalla cuando el bloque no define valores propios para tablet o móvil.
+- Las secciones de altura de pantalla completa se limitan a 40 rem y se anulan en tablet.
+- El contenido visible en escritorio se mantiene en pantallas pequeñas. El original ocultaba la presentación de Inicio en móvil y las fotos del circo en tablet, lo que dejaba marcos vacíos.
+- En móvil, el texto se alinea a la izquierda, el pie se centra y en la cronología de Historia cada año muestra primero la foto.
+
+Estos ajustes se verificaron con la compilación. Queda pendiente revisarlos visualmente en tablet y móvil en cada página.
