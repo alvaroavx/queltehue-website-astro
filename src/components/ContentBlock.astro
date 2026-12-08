@@ -3,13 +3,14 @@ import Navigation from './Navigation.astro';
 import Carousel from './Carousel.astro';
 import ContactForm from './ContactForm.astro';
 import { sections } from '../data/site-content.json';
-import { blockStyle, visibility, type Block } from '../styles/block-style';
+import { blockStyle, columnStack, visibility, type Block, type Stack } from '../styles/block-style';
 
-const { block } = Astro.props as { block: Block };
+const { block, stack = {} } = Astro.props as { block: Block; stack?: Stack };
 const node = typeof block === 'string' ? { kind: 'html', attrs: {}, children: [] } : block;
 const { kind, attrs: a = {}, children = [] } = node;
-const style = blockStyle(a, kind);
-const classes = ['block', 'block-' + kind, ...visibility(a), a.class];
+const ownStack = /builder_column/.test(kind) ? columnStack(a, stack) : stack;
+const style = blockStyle(a, kind, ownStack);
+const classes = ['block', 'block-' + kind, ...visibility(a), a.class, { 'stack-medium': /builder_column/.test(kind) && ownStack.medium }];
 const Heading = `h${/^[1-6]$/.test(a.size) ? a.size : '2'}`;
 const wrapper = kind === 'builder_container' ? 'section' : 'div';
 const Wrapper = wrapper;
@@ -68,7 +69,7 @@ const section = (sections as Record<string, Block[]>)[a.ref];
 : <Wrapper class:list={classes} id={a.id || undefined} style={style}>
     {a.slides?.length > 0 && <Carousel background slides={a.slides.map((src: string) => ({ src }))} autoplay interval={Number(a.background_slider_slideshow_speed) || 5000} />}
     {kind === 'content_box' && <h3>{a.title}</h3>}
-    {children.map(item => <Astro.self block={item} />)}
+    {children.map(item => <Astro.self block={item} stack={ownStack} />)}
   </Wrapper>}
 <script>
   for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-dialog]')) {
