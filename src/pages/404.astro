@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ContentBlock from '../components/ContentBlock.astro';
+import { sections } from '../data/site-content.json';
+---
+<SiteLayout title="Page Not Found">
+  {sections['28'].map(block => <ContentBlock block={block} />)}
+</SiteLayout>

@@ -1,0 +1,19 @@
+{
+  "name": "queltehue-website-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node tests/site.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/libre-franklin": "^5.3.1",
+    "@fontsource-variable/work-sans": "^5.3.1",
+    "astro": "5.18.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

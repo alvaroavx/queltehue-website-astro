@@ -1,0 +1,29 @@
+---
+import { nav } from '../data/site-content.json';
+const current = Astro.url.pathname;
+const items = nav.map(({ href, title }) => ({
+  href: href.startsWith('#') && !['/', '/somos-queltehue/', '/servicios/', '/funciones-de-circo/', '/historia/'].includes(current) ? '/' + href : href,
+  title,
+}));
+---
+<nav class="site-nav" aria-label="Menú principal">
+  <button type="button" aria-expanded="false" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button>
+  <ul>
+    {items.map(({href,title}) => <li><a href={href} aria-current={href === current ? 'page' : undefined}>{title}</a></li>)}
+  </ul>
+</nav>
+<script>
+  for (const nav of document.querySelectorAll('.site-nav')) {
+    const button = nav.querySelector('button');
+    const toggle = (open: boolean) => {
+      button?.setAttribute('aria-expanded', String(open));
+      button?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      button!.querySelector('span')!.textContent = open ? '×' : '☰';
+    };
+    button?.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') === 'false'));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggle(false)));
+    nav.addEventListener('keydown', (event) => {
+      if ((event as KeyboardEvent).key === 'Escape') { toggle(false); button?.focus(); }
+    });
+  }
+</script>

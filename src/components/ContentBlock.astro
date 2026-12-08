@@ -1,0 +1,88 @@
+---
+import Navigation from './Navigation.astro';
+import Carousel from './Carousel.astro';
+import ContactForm from './ContactForm.astro';
+import { sections } from '../data/site-content.json';
+import { blockStyle, visibility, type Block } from '../styles/block-style';
+
+const { block } = Astro.props as { block: Block };
+const node = typeof block === 'string' ? { kind: 'html', attrs: {}, children: [] } : block;
+const { kind, attrs: a = {}, children = [] } = node;
+const style = blockStyle(a, kind);
+const classes = ['block', 'block-' + kind, ...visibility(a), a.class];
+const Heading = `h${/^[1-6]$/.test(a.size) ? a.size : '2'}`;
+const wrapper = kind === 'builder_container' ? 'section' : 'div';
+const Wrapper = wrapper;
+const slides = children.flatMap(child => {
+  if (typeof child === 'string') return [];
+  const image = child.attrs;
+  const src = image?.src || image?.image;
+  return src ? [{ src, alt: image?.alt, link: image?.link }] : [];
+});
+const image = a.src || a.image;
+const networks = [
+  ['Facebook', a.facebook, 'facebook', 'f'],
+  ['Instagram', a.instagram, 'instagram', '◎'],
+  ['YouTube', a.youtube, 'youtube', '▶'],
+  ['Correo', a.email && 'mailto:' + a.email, 'email', '✉'],
+  ['Teléfono', a.phone && 'tel:' + a.phone.replace(/\s/g,''), 'phone', '☎'],
+].filter(([,href]) => href);
+const section = (sections as Record<string, Block[]>)[a.ref];
+---
+{kind === 'html' ? <Fragment set:html={block as string} />
+: kind === 'menu' ? <Navigation />
+: kind === 'global' ? section?.map(item => <Astro.self block={item} />)
+: kind === 'form' ? <div class:list={classes} style={style}><ContactForm /></div>
+: kind === 'instagram' ? <div class="instagram-feed"><a class="action" href="https://www.instagram.com/queltehue.occ/">Síguenos en Instagram</a></div>
+: kind === 'title' ? <div class:list={classes} style={style}>
+    <Heading>{children.map(item => typeof item === 'string'
+      ? <Fragment set:html={item.replace(/<\/?(?:div|p)\b[^>]*>/gi, '')} />
+      : <Astro.self block={item} />)}</Heading>
+  </div>
+: kind === 'button' ? <div class:list={classes} style={style}><a class="action" href={a.link === '#' || !a.link ? '/' : a.link} target={a.target === '_blank' ? '_blank' : undefined} rel={a.target === '_blank' ? 'noopener' : undefined}>
+    {children.map(item => <Astro.self block={item} />)}
+  </a></div>
+: kind === 'imageframe' ? image && <div class:list={classes} style={style}>
+    {a.link ? <a href={a.link}><img src={image} alt={a.alt || 'Fundación Queltehue'} /></a> : <img src={image} alt={a.alt || ''} />}
+  </div>
+: kind === 'images' || kind === 'slider' ? slides.length > 0 && <div class:list={classes} style={style}>
+    <Carousel slides={slides} autoplay={a.autoplay === 'yes'} interval={Number(a.slideshow_speed) || 5000} />
+  </div>
+: kind === 'toggle' ? <details class="accordion-item"><summary>{a.title}</summary><div>{children.map(item => <Astro.self block={item} />)}</div></details>
+: kind === 'modal_text_link' ? <button class="modal-link" type="button" data-dialog={a.name}>
+    {children.filter(item => typeof item === 'string').map(item => <Fragment set:html={item.replace(/<\/?(?:div|p)\b[^>]*>/gi, '')} />)}
+  </button>
+: kind === 'modal' ? <dialog id={a.name} class="profile-dialog" aria-label={a.title}>
+    <form method="dialog"><button aria-label="Cerrar" type="submit">×</button></form>
+    <h2>{a.title}</h2>
+    {children.map(item => <Astro.self block={item} />)}
+  </dialog>
+: kind === 'social_links' ? <div class:list={classes} style={style}>
+    {networks.map(([label,href,platform,icon]) => <a class={platform} href={href} aria-label={label}><span aria-hidden="true">{icon}</span></a>)}
+  </div>
+: kind === 'section_separator' ? <div class:list={classes} aria-hidden="true" data-position={a.position} style={`--separator:${a.backgroundcolor ?? 'white'}`}></div>
+: kind === 'separator' ? <hr class:list={classes} style={`margin:${a.top_margin ?? '1rem'} 0 ${a.bottom_margin ?? '1rem'};border-color:${a.sep_color ?? 'currentColor'}`} />
+: kind === 'fontawesome' ? <span class:list={classes} style={style} aria-hidden="true">➤</span>
+: kind === 'search' ? <form class="site-search" action="/" method="get"><label><span class="sr-only">Buscar</span><input name="s" placeholder={a.placeholder} required /></label><button class="action">Buscar</button></form>
+: kind === 'tb_post_card_archives' ? null
+: <Wrapper class:list={classes} id={a.id || undefined} style={style}>
+    {a.slides?.length > 0 && <Carousel background slides={a.slides.map((src: string) => ({ src }))} autoplay interval={Number(a.background_slider_slideshow_speed) || 5000} />}
+    {kind === 'content_box' && <h3>{a.title}</h3>}
+    {children.map(item => <Astro.self block={item} />)}
+  </Wrapper>}
+<script>
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-dialog]')) {
+    trigger.addEventListener('click', () => {
+      const dialog = trigger.dataset.dialog && document.getElementById(trigger.dataset.dialog);
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  }
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('.profile-dialog')) {
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) {
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      }
+    });
+  }
+</script>

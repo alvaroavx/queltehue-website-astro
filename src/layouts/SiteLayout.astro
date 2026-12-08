@@ -1,0 +1,26 @@
+---
+import ContentBlock from '../components/ContentBlock.astro';
+import { sections } from '../data/site-content.json';
+import '../styles/site.css';
+import type { Block } from '../styles/block-style';
+
+const { title, header = '17' } = Astro.props;
+const layoutSections = sections as Record<string, Block[]>;
+---
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'INICIO' ? 'Fundación Queltehue' : `${title} | Fundación Queltehue`}</title>
+  </head>
+  <body>
+    <header class:list={['site-header', { 'site-header--home': header === '17' }]}>
+      {layoutSections[header].map(block => <ContentBlock block={block} />)}
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="site-footer">
+      {layoutSections['19'].map(block => <ContentBlock block={block} />)}
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+---
+const { slides, label = 'Galería', autoplay = false, interval = 5000, background = false } = Astro.props;
+---
+<div class:list={['carousel', { 'carousel--background': background }]} data-carousel data-interval={autoplay ? interval : undefined} role={background ? undefined : 'region'} aria-label={background ? undefined : label} aria-hidden={background ? 'true' : undefined}>
+  {slides.map(({src,alt = '',link}, index) => (
+    <div class="slide" hidden={index > 0}>
+      {link ? <a href={link}><img src={src} alt={alt} /></a> : <img src={src} alt={alt} loading={index ? 'lazy' : 'eager'} />}
+    </div>
+  ))}
+  {!background && slides.length > 1 && <div class="carousel-controls">
+    <button type="button" data-step="-1" aria-label="Imagen anterior">‹</button>
+    <span class="carousel-position" aria-live="polite">1 / {slides.length}</span>
+    <button type="button" data-step="1" aria-label="Imagen siguiente">›</button>
+    {autoplay && <button type="button" data-pause aria-label="Pausar carrusel">Ⅱ</button>}
+  </div>}
+</div>
+<script>
+  for (const carousel of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const slides = [...carousel.querySelectorAll<HTMLElement>('.slide')];
+    const position = carousel.querySelector('.carousel-position');
+    const pause = carousel.querySelector<HTMLButtonElement>('[data-pause]');
+    const interval = Number(carousel.dataset.interval);
+    let current = 0;
+    let start = 0;
+    let playing = interval > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const move = (step: number) => {
+      slides[current].hidden = true;
+      current = (current + step + slides.length) % slides.length;
+      slides[current].hidden = false;
+      if (position) position.textContent = `${current + 1} / ${slides.length}`;
+    };
+    const schedule = () => {
+      clearInterval(timer);
+      if (pause) {
+        pause.textContent = playing ? 'Ⅱ' : '▶';
+        pause.setAttribute('aria-label', playing ? 'Pausar carrusel' : 'Reanudar carrusel');
+      }
+      if (playing && slides.length > 1) timer = setInterval(() => move(1), Math.max(1000, interval));
+    };
+    const manualMove = (step: number) => { playing = false; schedule(); move(step); };
+    for (const button of carousel.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => manualMove(Number(button.dataset.step)));
+    }
+    pause?.addEventListener('click', () => { playing = !playing; schedule(); });
+    if (position) {
+      carousel.addEventListener('touchstart', event => { start = event.changedTouches[0].screenX; }, { passive: true });
+      carousel.addEventListener('touchend', event => {
+        const delta = event.changedTouches[0].screenX - start;
+        if (Math.abs(delta) > 45) manualMove(delta < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+    schedule();
+  }
+</script>

@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ContentBlock from '../components/ContentBlock.astro';
+import { pages } from '../data/site-content.json';
+
+export function getStaticPaths() {
+  return pages.map(page => ({ params: { slug: page.slug || undefined }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<SiteLayout title={page.title} header={page.header}>
+  {page.blocks.map(block => <ContentBlock block={block} />)}
+</SiteLayout>
+<script>
+  const query = new URLSearchParams(location.search);
+  if (location.pathname === '/' && query.has('s')) {
+    location.replace('/buscar/?' + new URLSearchParams({ s: query.get('s') ?? '' }));
+  }
+</script>

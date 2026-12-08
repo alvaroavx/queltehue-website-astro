@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ContentBlock from '../components/ContentBlock.astro';
+import { pages, sections } from '../data/site-content.json';
+---
+<SiteLayout title="Search Results">
+  {sections['25'].map(block => <ContentBlock block={block} />)}
+  <section class="search-results" aria-label="Resultados">
+    <ul>
+      {pages.map(page => <li data-result data-text={JSON.stringify(page.blocks)} hidden>
+        <a href={page.slug ? '/' + page.slug + '/' : '/'}>{page.title}</a>
+      </li>)}
+    </ul>
+    <p data-empty>Nothing Found</p>
+  </section>
+</SiteLayout>
+<script>
+  const term = new URLSearchParams(location.search).get('s')?.trim().toLocaleLowerCase('es') ?? '';
+  for (const input of document.querySelectorAll<HTMLInputElement>('.site-search input')) input.value = term;
+  let match = false;
+  for (const result of document.querySelectorAll<HTMLElement>('[data-result]')) {
+    const parser = new DOMParser();
+    const text = parser.parseFromString(result.dataset.text ?? '', 'text/html').body.textContent ?? '';
+    result.hidden = !term || !((result.textContent ?? '') + text).toLocaleLowerCase('es').includes(term);
+    match ||= !result.hidden;
+  }
+  document.querySelector<HTMLElement>('[data-empty]')!.hidden = match;
+</script>

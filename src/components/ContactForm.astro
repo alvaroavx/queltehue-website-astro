@@ -1,0 +1,36 @@
+---
+import { sections } from '../data/site-content.json';
+import type { Block } from '../styles/block-style';
+function fields(blocks: Block[]): Block[] {
+  return blocks.flatMap(block => typeof block === 'string' ? [] :
+    ['form_text','form_email','form_textarea','form_submit'].includes(block.kind) ? [block] : fields(block.children ?? []));
+}
+const controls = fields(sections['14']);
+---
+<form class="contact-form" method="post" data-contact>
+  {controls.map(field => {
+    if (typeof field === 'string') return null;
+    const a = field.attrs ?? {};
+    const label = a.label || a.placeholder || ({ first_name: 'Nombre', email: 'Correo electrónico', your_challenge: 'Mensaje' })[a.name];
+    return field.kind === 'form_submit'
+      ? <button class="action" type="submit" disabled>{field.children?.join('') ?? 'ENVIAR'}</button>
+      : <label>{label}
+          {field.kind === 'form_textarea' ? <textarea name={a.name} placeholder={a.placeholder} required={a.required === 'yes'} rows="5"></textarea>
+            : <input name={a.name} type={field.kind === 'form_email' ? 'email' : 'text'} placeholder={a.placeholder} required={a.required === 'yes'} />}
+        </label>;
+  })}
+  <p class="contact-message" role="status" hidden>Envía el mensaje desde tu aplicación de correo.</p>
+</form>
+<noscript><a href="mailto:contacto@fundacionqueltehue.cl">Escríbenos por correo</a></noscript>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact]')) {
+    form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const body = `Nombre: ${values.get('first_name')}\nCorreo: ${values.get('email')}\n\n${values.get('your_challenge')}`;
+      form.querySelector('.contact-message')!.removeAttribute('hidden');
+      window.location.href = 'mailto:contacto@fundacionqueltehue.cl?subject=Contacto%20web&body=' + encodeURIComponent(body);
+    });
+  }
+</script>
