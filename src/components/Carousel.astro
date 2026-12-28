@@ -4,7 +4,7 @@ const { slides, label = 'Galería', autoplay = false, interval = 5000, backgroun
 <div class:list={['carousel', { 'carousel--background': background }]} data-carousel data-interval={autoplay ? interval : undefined} role={background ? undefined : 'region'} aria-label={background ? undefined : label} aria-hidden={background ? 'true' : undefined}>
   {slides.map(({src,alt = '',link}, index) => (
     <div class="slide" hidden={index > 0}>
-      {link ? <a href={link}><img src={src} alt={alt} /></a> : <img src={src} alt={alt} loading={index ? 'lazy' : 'eager'} />}
+      {link ? <a href={link}><img src={src} alt={alt} loading="lazy" decoding="async" /></a> : <img src={src} alt={alt} loading={background && !index ? 'eager' : 'lazy'} fetchpriority={background && !index ? 'high' : undefined} decoding="async" />}
     </div>
   ))}
   {!background && slides.length > 1 && <div class="carousel-controls">

@@ -44,7 +44,7 @@ const section = (sections as Record<string, Block[]>)[a.ref];
     {children.map(item => <Astro.self block={item} />)}
   </a></div>
 : kind === 'imageframe' ? image && <div class:list={classes} style={style}>
-    {a.link ? <a href={a.link}><img src={image} alt={a.alt || 'Fundación Queltehue'} /></a> : <img src={image} alt={a.alt || ''} />}
+    {a.link ? <a href={a.link}><img src={image} alt={a.alt || 'Fundación Queltehue'} loading="lazy" decoding="async" /></a> : <img src={image} alt={a.alt || ''} loading="lazy" decoding="async" />}
   </div>
 : kind === 'images' || kind === 'slider' ? slides.length > 0 && <div class:list={classes} style={style}>
     <Carousel slides={slides} autoplay={a.autoplay === 'yes'} interval={Number(a.slideshow_speed) || 5000} />
