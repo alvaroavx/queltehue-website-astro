@@ -588,7 +588,7 @@
             "background_repeat": "no-repeat",
             "background_size": "cover",
             "background_slider_slideshow_speed": "5000",
-            "background_image": "/wp-content/uploads/2024/06/Grupo-182@2x.webp",
+            "background_image": "/wp-content/uploads/2024/06/Grupo-182-home.webp",
             "gradient_start_color": "rgba(19,22,22,0.15)",
             "gradient_end_color": "rgba(19,22,22,0.6)",
             "angle": "180"
@@ -1598,6 +1598,7 @@
         {
           "kind": "builder_container",
           "attrs": {
+            "id": "categorias-servicios",
             "type": "flex",
             "flex_align_items": "flex-start",
             "flex_justify_content": "flex-start",
@@ -1853,6 +1854,7 @@
                       "kind": "title",
                       "attrs": {
                         "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                        "class": "service-heading",
                         "size": "1",
                         "fusion_font_family_title_font": "Libre Franklin",
                         "fusion_font_variant_title_font": "700",
@@ -2149,6 +2151,7 @@
                       "kind": "title",
                       "attrs": {
                         "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                        "class": "service-heading",
                         "size": "1",
                         "fusion_font_family_title_font": "Libre Franklin",
                         "fusion_font_variant_title_font": "700",
@@ -2408,6 +2411,7 @@
                       "kind": "title",
                       "attrs": {
                         "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
+                        "class": "service-heading",
                         "size": "1",
                         "fusion_font_family_title_font": "Libre Franklin",
                         "fusion_font_variant_title_font": "700",
@@ -5190,8 +5194,8 @@
                       "hide_on_mobile": "small-visibility,medium-visibility,large-visibility",
                       "size": "5",
                       "fusion_font_family_title_font": "Arial, Helvetica, sans-serif",
-                      "fusion_font_variant_title_font": "400italic",
-                      "font_size": "18px",
+                      "fusion_font_variant_title_font": "400",
+                      "font_size": "14px",
                       "text_color": "var(--awb-color1)",
                       "margin_top_small": "10px",
                       "margin_right_small": "0px",
@@ -5206,7 +5210,7 @@
                       "sep_color": "var(--awb-color3)"
                     },
                     "children": [
-                      "<p style=\"text-align: right;\">Sitio implementado por <a href=\"https://avx.cl/\">AVX Informática</a></p>"
+                      "<p style=\"text-align: right;\">Implementación por <a class=\"avx-credit\" href=\"https://avx.cl/?utm_source=fundacion_queltehue&amp;utm_medium=referral&amp;utm_campaign=sitio_institucional&amp;utm_content=footer\">AVX</a></p>"
                     ]
                   }
                 ]

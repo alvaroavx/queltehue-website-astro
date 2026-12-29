@@ -1,3 +1,10 @@
 @import '@fontsource-variable/work-sans';
 @import '@fontsource-variable/work-sans/wght-italic.css';
 @import '@fontsource-variable/libre-franklin';
+
+@font-face {
+  font-family: Metropolis;
+  src: url('/media/Metropolis-SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-display: swap;
+}

@@ -15,12 +15,26 @@ const layoutSections = sections as Record<string, Block[]>;
     <title>{title === 'INICIO' ? 'Fundación Queltehue' : `${title} | Fundación Queltehue`}</title>
   </head>
   <body>
-    <header class:list={['site-header', { 'site-header--home': header === '17' }]}>
+    <header id="inicio" tabindex="-1" class:list={['site-header', { 'site-header--home': header === '17' }]}>
       {layoutSections[header].map(block => <ContentBlock block={block} />)}
     </header>
-    <main id="contenido"><slot /></main>
+    <main id="contenido" data-page={Astro.props.slug}><slot /></main>
     <footer class="site-footer">
       {layoutSections['19'].map(block => <ContentBlock block={block} />)}
     </footer>
+    <a class="back-to-top" href="#inicio" aria-label="Volver arriba" title="Volver arriba" hidden>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 11l7-7 7 7M12 4v16" />
+      </svg>
+    </a>
+    <script>
+      const backToTop = document.querySelector<HTMLAnchorElement>('.back-to-top')!;
+      function updateVisibility() {
+        backToTop.hidden = window.scrollY <= 0;
+      }
+      window.addEventListener('scroll', updateVisibility, { passive: true });
+      window.addEventListener('pageshow', updateVisibility);
+      updateVisibility();
+    </script>
   </body>
 </html>

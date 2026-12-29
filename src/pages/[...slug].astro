@@ -8,7 +8,7 @@ export function getStaticPaths() {
 }
 const { page } = Astro.props;
 ---
-<SiteLayout title={page.title} header={page.header}>
+<SiteLayout title={page.title} header={page.header} slug={page.slug}>
   {page.blocks.map(block => <ContentBlock block={block} />)}
 </SiteLayout>
 <script>

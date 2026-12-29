@@ -59,7 +59,7 @@ const section = (sections as Record<string, Block[]>)[a.ref];
     {children.map(item => <Astro.self block={item} />)}
   </dialog>
 : kind === 'social_links' ? <div class:list={classes} style={style}>
-    {networks.map(([label,href,platform,icon]) => <a class={platform} href={href} aria-label={label}><span aria-hidden="true">{icon}</span></a>)}
+    {networks.map(([label,href,platform,icon]) => <a class={platform} href={href} title={label} aria-label={label}><span aria-hidden="true">{icon}</span></a>)}
   </div>
 : kind === 'section_separator' ? <div class:list={classes} aria-hidden="true" data-position={a.position} style={`--separator:${a.backgroundcolor ?? 'white'}`}></div>
 : kind === 'separator' ? <hr class:list={classes} style={`margin:${a.top_margin ?? '1rem'} 0 ${a.bottom_margin ?? '1rem'};border-color:${a.sep_color ?? 'currentColor'}`} />
