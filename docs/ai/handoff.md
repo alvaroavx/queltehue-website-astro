@@ -1,3 +1,5 @@
+> Documento anterior a la modernización. Para versión, contenido, contacto, seguridad y pruebas consultar [la guía vigente](../ESTANDAR.md).
+
 # Fundación Queltehue en Astro
 
 El sitio se compila en modo estático. Usa `npm run build` y las pruebas de navegador que describe el [README](../../README.md).

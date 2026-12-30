@@ -5,8 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium, devices } from 'playwright';
 
 const origin = new URL(process.env.SITE_URL ?? 'http://127.0.0.1:4327');
-const content = JSON.parse(await readFile(new URL('../src/data/site-content.json', import.meta.url)));
-const routes = [...content.pages.map(({slug}) => slug ? `/${slug}/` : '/'), '/404.html', '/buscar/'];
+const routes=(await readdir('src/pages')).filter(name=>name.endsWith('.astro')&&name!=='home.astro').map(name=>name==='404.astro'?'/404.html':name==='index.astro'?'/':'/'+name.slice(0,-6)+'/');
 const screenshots = process.env.SCREENSHOT_DIR;
 const publicDirectory = fileURLToPath(new URL('../public/', import.meta.url));
 const publicFiles = (await readdir(publicDirectory, { recursive: true, withFileTypes: true }))

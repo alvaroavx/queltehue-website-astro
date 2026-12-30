@@ -1,0 +1,142 @@
+---
+import policy from "../../worker/policy.json";
+const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT || "";
+const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
+const active =
+  !endpoint.includes("formsubmit.co") &&
+  /^https:\/\/[a-z0-9.-]+\/contact$/.test(endpoint) &&
+  !!key;
+---
+
+<input
+  name="website"
+  type="text"
+  hidden
+  tabindex="-1"
+  autocomplete="off"
+  style="display:none"
+/>
+<div
+  data-challenge
+  data-endpoint={active ? endpoint : ""}
+  data-key={key}
+  data-action={policy.action}
+  style="grid-column:1/-1"
+  hidden={!active}
+></div>
+<p
+  class="form-status contact-message"
+  role="status"
+  aria-live="polite"
+  style="grid-column:1/-1"
+>
+  {active
+    ? "Para enviar, habilita JavaScript y completa la verificación."
+    : "Formulario no disponible. Usa el contacto directo."}
+</p>
+<script>
+  type Widget = {
+    render: (el: HTMLElement, params: Record<string, unknown>) => string;
+    reset: (id: string) => void;
+  };
+  const api = () => (window as Window & { turnstile?: Widget }).turnstile;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-challenge]")) {
+    const form = el.closest("form")!;
+    const status = form.querySelector<HTMLElement>("[role=status]")!;
+    const button = form.querySelector<HTMLButtonElement>(
+      "button[type=submit]",
+    )!;
+    const endpoint = el.dataset.endpoint;
+    const track = (name: string) =>
+      document.dispatchEvent(new CustomEvent("avx-contact", { detail: name }));
+    let busy = false,
+      token = "",
+      widget = "";
+    form.addEventListener("input", () => track("form_start"), { once: true });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!endpoint || busy || !token) return;
+      busy = button.disabled = true;
+      const payload = { ...Object.fromEntries(new FormData(form)), token };
+      status.textContent = "Enviando…";
+      let accepted = false;
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(15000),
+          redirect: "error",
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+        });
+        if (res.status === 202 && (await res.json()).accepted === true) {
+          accepted = true;
+          form.reset();
+          status.textContent =
+            "Solicitud aceptada para envío. La entrega aún no está confirmada.";
+        } else {
+          const errors: Record<number, string> = {
+            400: "Revisa los datos ingresados.",
+            403: "Verifica nuevamente que eres una persona.",
+            409: "Consulta repetida. Espera un minuto.",
+            413: "Reduce la extensión del mensaje.",
+            429: "Demasiados intentos. Espera un minuto.",
+            503: "Servicio sin configurar. Usa el contacto directo.",
+            504: "Tiempo agotado. No pudimos confirmar el envío.",
+          };
+          status.textContent =
+            errors[res.status] ||
+            "El proveedor no confirmó el envío. Usa el contacto directo.";
+        }
+      } catch (error) {
+        status.textContent =
+          error instanceof DOMException && error.name === "TimeoutError"
+            ? "Tiempo agotado. No pudimos confirmar el envío."
+            : "Sin confirmación. Revisa tu conexión o usa el contacto directo.";
+      } finally {
+        track(accepted ? "form_accepted" : "form_error");
+        token = "";
+        busy = false;
+        button.disabled = true;
+        if (!accepted) api()?.reset(widget);
+        else
+          form.addEventListener("input", () => api()?.reset(widget), {
+            once: true,
+          });
+      }
+    });
+    if (!endpoint) continue;
+    const failed = () => {
+      token = "";
+      button.disabled = true;
+      if (!busy)
+        status.textContent =
+          "Verificación no disponible. Recarga o usa el contacto directo.";
+    };
+    const script = document.createElement("script");
+    script.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    const timeout = setTimeout(failed, 12000);
+    script.onerror = failed;
+    script.onload = () => {
+      clearTimeout(timeout);
+      status.textContent = "Completa la verificación para enviar.";
+      widget = api()!.render(el, {
+        sitekey: el.dataset.key,
+        action: el.dataset.action,
+        size: el.parentElement!.clientWidth < 315 ? "compact" : "flexible",
+        "response-field": false,
+        callback: (value: string) => {
+          token = value;
+          button.disabled = busy;
+          if (status.textContent?.startsWith("Completa"))
+            status.textContent = "";
+        },
+        "error-callback": failed,
+        "expired-callback": failed,
+      });
+    };
+    document.head.append(script);
+  }
+</script>

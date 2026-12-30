@@ -1,5 +1,5 @@
 ---
-import { nav } from '../data/site-content.json';
+import { nav } from '../data/navigation.json';
 const current = Astro.url.pathname;
 const items = nav.map(({ href, title }) => ({
   href: href.startsWith('#') && !['/', '/somos-queltehue/', '/servicios/', '/funciones-de-circo/', '/historia/'].includes(current) ? '/' + href : href,
@@ -21,6 +21,7 @@ const items = nav.map(({ href, title }) => ({
       button!.querySelector('span')!.textContent = open ? '×' : '☰';
     };
     button?.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') === 'false'));
+    nav.classList.add('menu-ready');
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggle(false)));
     document.addEventListener('click', event => { if (!nav.contains(event.target as Node)) toggle(false); });
     nav.addEventListener('focusout', event => { if (!nav.contains((event as FocusEvent).relatedTarget as Node)) toggle(false); });

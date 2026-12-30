@@ -1,0 +1,28 @@
+{
+  "nav": [
+    {
+      "title": "INICIO",
+      "href": "/"
+    },
+    {
+      "title": "QUELTEHUE",
+      "href": "/somos-queltehue/"
+    },
+    {
+      "title": "SERVICIOS",
+      "href": "/servicios/"
+    },
+    {
+      "title": "FUNCIONES",
+      "href": "/funciones-de-circo/"
+    },
+    {
+      "title": "HISTORIA",
+      "href": "/historia/"
+    },
+    {
+      "title": "CONTACTO",
+      "href": "#contacto"
+    }
+  ]
+}

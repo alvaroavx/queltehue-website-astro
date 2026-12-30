@@ -1,26 +1,37 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import ContentBlock from '../components/ContentBlock.astro';
-import { pages, sections } from '../data/site-content.json';
+import SiteLayout from '../layouts/SiteLayout.astro'
+
+const sources = import.meta.glob('./*.astro',{query:'?raw',import:'default',eager:true}) as Record<string,string>
+const pages = Object.entries(sources).filter(([key])=>!/^\.\/(buscar|home|404)\./.test(key)).map(([key,raw])=>({
+ slug:key.slice(2,-6).replace(/^index$/,''),
+ title:raw.match(/<SiteLayout title="([^"]+)"/)?.[1],
+ text:raw.split('---').slice(2).join('').replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ')
+}))
 ---
-<SiteLayout title="Search Results">
-  {sections['25'].map(block => <ContentBlock block={block} />)}
-  <section class="search-results" aria-label="Resultados">
+<SiteLayout title="Search Results" slug="buscar" homeHeader={true}>
+<section style="--padding-top:clamp(30px, 7.813vw, 100px);--padding-bottom:clamp(30px, 7.813vw, 100px);--margin-top:0px;--padding-top-medium:60px;--padding-bottom-medium:60px;--padding-top-small:60px;--padding-bottom-small:60px;--margin-top-small:0px;--margin-bottom-small:25px;background-color:var(--awb-color2);background-position:center center;background-repeat:no-repeat;align-items:stretch;justify-content:center" class="padded block band"><div class="block row">
+<div style="--column-width:66.66666666666666%;--column-width-medium:100%;--margin-bottom:0px;background-position:left top;background-repeat:no-repeat;align-self:auto" class="block column stack-medium">
+<div class="block block-title" style="--margin-bottom:30px"> <h2 class="display-title">Search Results</h2> </div> <form class="site-search" action="/" method="get"><label><span class="sr-only">Buscar</span><input name="s" placeholder="What are you looking for?" required></label><button class="action">Buscar</button></form> </div> </div>
+</section>
+<section style="--padding-top:clamp(24px, 6.25vw, 80px);--padding-bottom:clamp(24px, 6.25vw, 80px);--padding-top-small:60px;--padding-bottom-small:60px;background-color:var(--awb-color1);background-position:center center;background-repeat:no-repeat;justify-content:center" class="padded block band"><div class="block row">
+<div style="--column-width:100%;--column-width-medium:100%;--padding-top:20px;--padding-bottom:20px;--margin-bottom:0px;background-position:left top;background-repeat:no-repeat;align-self:auto" class="block column stack-medium"> </div> </div>
+</section>
+<section class="search-results" aria-label="Resultados">
     <ul>
-      {pages.map(page => <li data-result data-text={JSON.stringify(page.blocks)} hidden>
+      {pages.map(page => <li data-result data-text={page.text} hidden>
         <a href={page.slug ? '/' + page.slug + '/' : '/'}>{page.title}</a>
       </li>)}
     </ul>
     <p data-empty>Nothing Found</p>
   </section>
+
 </SiteLayout>
 <script>
   const term = new URLSearchParams(location.search).get('s')?.trim().toLocaleLowerCase('es') ?? '';
   for (const input of document.querySelectorAll<HTMLInputElement>('.site-search input')) input.value = term;
   let match = false;
   for (const result of document.querySelectorAll<HTMLElement>('[data-result]')) {
-    const parser = new DOMParser();
-    const text = parser.parseFromString(result.dataset.text ?? '', 'text/html').body.textContent ?? '';
+    const text = result.dataset.text ?? '';
     result.hidden = !term || !((result.textContent ?? '') + text).toLocaleLowerCase('es').includes(term);
     match ||= !result.hidden;
   }

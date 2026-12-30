@@ -1,8 +1,15 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import ContentBlock from '../components/ContentBlock.astro';
-import { sections } from '../data/site-content.json';
+import SiteLayout from '../layouts/SiteLayout.astro'
+
+
 ---
-<SiteLayout title="Page Not Found">
-  {sections['28'].map(block => <ContentBlock block={block} />)}
+<SiteLayout title="Page Not Found" slug="404" homeHeader={true}>
+<section style="--min-height:min(100vh, 40rem);--padding-top:15vh;--padding-bottom:15vh;--margin-bottom:0px;--min-height-medium:0px;background-color:var(--awb-color2);background-position:center center;background-repeat:no-repeat;align-items:center;justify-content:center" class="padded block band"><div class="block row">
+<div style="--column-width:75%;--column-width-medium:100%;--padding-right:clamp(24px, 9.375vw, 120px);--padding-left:clamp(24px, 9.375vw, 120px);--margin-bottom:0px;--padding-right-small:0px;--padding-left-small:0px;background-position:left top;background-repeat:no-repeat;align-self:auto" class="block column stack-medium">
+<div class="block block-title" style="--font-size:clamp(96px, 12.5vw, 160px);--margin-top:0px"> <h2 class="display-title">404</h2> </div>
+<div class="block block-title" style="--font-size:clamp(18px, 2.188vw, 28px);--margin-top:0px;--margin-bottom:40px"> <h2>Page Not Found</h2> </div>
+<div style="--margin-bottom:50px;text-align:center" class="centered block block-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec at quam eu diam volutpat vehicula gravida in velit. Suspendisse </div> </div>
+<div style="--column-width:75%;--column-width-medium:100%;--padding-right:0px;--padding-left:0px;--margin-bottom:0px;--padding-right-small:0px;--padding-left-small:0px;background-position:left top;background-repeat:no-repeat;align-self:auto" class="block column stack-medium">
+<div class="centered block block-button" style="--margin-right:15px;text-align:center;--button-bg:var(--awb-color4);--button-ink:var(--awb-color8)"><a class="action" href="/"> Back To Homepage  </a></div> <form class="site-search" action="/" method="get"><label><span class="sr-only">Buscar</span><input name="s" required></label><button class="action">Buscar</button></form> </div> </div>
+</section>
 </SiteLayout>

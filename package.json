@@ -6,14 +6,24 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node tests/site.mjs"
+    "test": "node --test tests/contact.test.mjs && node tests/browser.mjs",
+    "check": "astro check",
+    "verify": "npm run check && npm run build && node scripts/validate.mjs && npm test"
   },
   "dependencies": {
     "@fontsource-variable/libre-franklin": "^5.3.1",
     "@fontsource-variable/work-sans": "^5.3.1",
-    "astro": "5.18.1"
+    "astro": "7.5.5"
   },
   "devDependencies": {
-    "playwright": "^1.65.2"
-  }
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.3.1",
+    "parse5": "8.1.1",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "npm@11.19.1"
 }
