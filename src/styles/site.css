@@ -118,6 +118,7 @@ body { overflow-x: clip; }
 .site-header > section:first-of-type { min-height: var(--min-height, 220px); }
 .site-header .block-title, .site-header .block-text { text-align: center; }
 .site-header .block-imageframe { margin-inline: auto; }
+:is(.site-header, .site-footer) .block-imageframe a { display: block; }
 .site-header .block-title :is(h1,h2) { line-height: 1.12; }
 .site-header--home > section:first-of-type { isolation: isolate; }
 .site-header--home > section:first-of-type > .row { align-items: center; z-index: 1; }

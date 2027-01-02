@@ -49,6 +49,11 @@ try {
       assert(rendered.overflow <= 1, `${device} ${route} desborda ${rendered.overflow}px`);
       assert.deepEqual(rendered.broken, [], `${device} ${route} tiene imágenes rotas`);
       destinations.set(route, rendered);
+      const home = await page.locator('#menu-principal a', { hasText: /^INICIO$/ }).getAttribute('href');
+      for (const area of ['.site-header', '.site-footer']) {
+        const logo = page.locator(area).getByRole('link', { name: 'Inicio de Fundación Queltehue' });
+        assert.equal(await logo.getAttribute('href'), home, `${route} ${area}: logo e Inicio deben coincidir`);
+      }
       if (route === '/') {
         const hero = page.locator('.carousel--background .slide:not([hidden]) img');
         const background = await hero.evaluate(img => ({ decoded: img.naturalWidth, height: img.getBoundingClientRect().height }));
@@ -68,6 +73,9 @@ try {
         await page.screenshot({ path: `${screenshots}/${device}-${route === '/' ? 'inicio' : route.split('/')[1]}.png`, fullPage: true });
       }
     }
+    await page.goto(new URL('/servicios/', origin).href);
+    await page.locator('.site-header .block-imageframe a').click();
+    await page.waitForURL(origin.href);
     const checked = new Set();
     for (const [route, rendered] of destinations) {
       for (const href of rendered.urls.filter(Boolean)) {
